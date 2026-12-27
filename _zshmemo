@@ -1,0 +1,16 @@
+#compdef @ @@ @+ @v
+
+local expl
+local -a memos=("$MEMOFILES_DIR"/*(N-.:t))
+
+case $service in
+  @@|@+) (( CURRENT == 2 )) || return 1 ;;
+  @)
+    if (( CURRENT == 2 )) && [[ "$PREFIX" == -* ]]; then
+      _wanted options expl 'option' compadd -- -v
+      return
+    fi
+    ;;
+esac
+
+_wanted memos expl 'memo' compadd -a memos

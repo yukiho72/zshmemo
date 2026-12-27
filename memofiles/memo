@@ -1,0 +1,4 @@
+cd "$MEMOFILES_DIR"
+ls -l "$MEMOFILES_DIR"
+${EDITOR:-vi} ~/.zshrc
+exec zsh
