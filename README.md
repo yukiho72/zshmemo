@@ -34,7 +34,7 @@ zshmemo never runs the commands in your memos. It only displays them and adds th
 - **Tab completion** — `@ do` + Tab completes to `@ docker`.
 - **Prefix search** — `@ d` lists `disk` and `docker` and also pushes them to history, so you can pick one with ↑ and Enter.
 - **View-only mode** — `@v <name>` shows a memo without touching your history.
-- **No dependencies** — only zsh itself. Tested with zsh 5.9.
+- **No dependencies** — only zsh itself. Tested with zsh 5.9 on Ubuntu. Not yet tested on macOS.
 
 ## Installation
 
@@ -69,6 +69,8 @@ Tab completion needs zsh's completion system. Oh My Zsh enables it for you; othe
 ```zsh
 mkdir -p "$MEMOFILES_DIR" && cp ~/scripts/zshmemo/memofiles/* "$MEMOFILES_DIR"/
 ```
+
+The `disk` and `net` samples include Linux commands that macOS does not have by default, such as `free`, `lsblk`, `ss`, and `ip`. On macOS, edit those lines before using them.
 
 ## Commands
 
