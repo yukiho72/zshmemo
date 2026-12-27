@@ -148,6 +148,11 @@ out "@@ ''";    check '@@ empty name'       "$REPLY" 'error: Invalid memo name.'
 print -r -- $'#!/bin/sh\nfor a; do echo "[$a]"; done' > $T/home/ed; chmod +x $T/home/ed
 run "EDITOR='$T/home/ed --wait'"
 out "@@ 'new one'"; check 'EDITOR with options' "$REPLY" "[--wait]"$'\n'"[$T/home/memos/new one]"
+cp $T/home/ed "$T/home/my ed"
+run "EDITOR='\"$T/home/my ed\" --wait'"
+out '@@ quoted'; check 'EDITOR with a quoted path' "$REPLY" "[--wait]"$'\n'"[$T/home/memos/quoted]"
+run "EDITOR='$T/home/my\\ ed --wait'"
+out '@@ escaped'; check 'EDITOR with an escaped space' "$REPLY" "[--wait]"$'\n'"[$T/home/memos/escaped]"
 
 # ---------------------------------------------------------------- appending
 run 'echo "keep  this" \n'

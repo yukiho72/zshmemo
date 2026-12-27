@@ -103,7 +103,7 @@ setopt INTERACTIVE_COMMENTS
 | 変数 | デフォルト | 説明 |
 | --- | --- | --- |
 | `MEMOFILES_DIR` | `~/.local/share/zshmemo/memofiles`(`$XDG_DATA_HOME` に従います) | メモの保存先。最初のメモを保存するときに自動で作られます。 |
-| `EDITOR` | `vi` | `@@` が起動するエディタ。`code --wait` のようにオプションも書けます。 |
+| `EDITOR` | `vi` | `@@` が起動するエディタ。`code --wait` のようにオプションも書けます。パスに空白がある場合は、`EDITOR='"/path/to/my editor" --wait'` のように引用符で囲みます。 |
 
 ### bashmemo とメモを共有する
 

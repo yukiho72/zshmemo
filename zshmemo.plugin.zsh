@@ -30,6 +30,7 @@ function _zshmemo_error {
 
 function _zshmemo_init_dir {
   emulate -L zsh
+  # Sets a global on purpose: users refer to $MEMOFILES_DIR at the prompt too.
   : ${MEMOFILES_DIR:=${XDG_DATA_HOME:-$HOME/.local/share}/zshmemo/memofiles}
 }
 
@@ -141,8 +142,10 @@ function _zshmemo_edit {
   fi
   _zshmemo_check_name "$1" && _zshmemo_make_dir || return 1
 
-  # Split $EDITOR so that values such as "code --wait" work.
-  ${=${EDITOR:-vi}} "$MEMOFILES_DIR/$1"
+  # Split $EDITOR like a command line, so that options ("code --wait") and quoted
+  # paths with spaces both work.
+  local -a editor=("${(@Q)${(z)${EDITOR:-vi}}}")
+  $editor "$MEMOFILES_DIR/$1"
 }
 
 # Set REPLY to the number of the latest entry that is not an @+ run.

@@ -103,7 +103,7 @@ setopt INTERACTIVE_COMMENTS
 | Variable | Default | Description |
 | --- | --- | --- |
 | `MEMOFILES_DIR` | `~/.local/share/zshmemo/memofiles` (follows `$XDG_DATA_HOME`) | Where memo files live. Created automatically when you save the first memo. |
-| `EDITOR` | `vi` | Editor launched by `@@`. Options are allowed, as in `code --wait`. |
+| `EDITOR` | `vi` | Editor launched by `@@`. Options are allowed, as in `code --wait`. Quote a path that contains spaces: `EDITOR='"/path/to/my editor" --wait'`. |
 
 ### Sharing memos with bashmemo
 
