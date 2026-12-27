@@ -62,9 +62,9 @@ Open a new terminal, or run `exec zsh`.
 
 Tab completion needs zsh's completion system. Oh My Zsh enables it for you; otherwise make sure `~/.zshrc` contains `autoload -Uz compinit && compinit`.
 
-### Sample memos (optional)
+### Add your first memos
 
-`memofiles/` contains a few samples: `git`, `docker`, `disk`, `net`, and `memo`. Copy them into your memo folder to try them. If you did not install to `~/scripts/zshmemo`, adjust the path.
+Your memo folder starts out empty, so `@` has nothing to list yet. Create a memo with `@@ <name>`, or copy the samples in `memofiles/` (`git`, `docker`, `disk`, `net`, and `memo`) into your memo folder. If you did not install to `~/scripts/zshmemo`, adjust the path.
 
 ```zsh
 mkdir -p "$MEMOFILES_DIR" && cp ~/scripts/zshmemo/memofiles/* "$MEMOFILES_DIR"/

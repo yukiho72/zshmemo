@@ -95,7 +95,9 @@ UP=$'\e[A'
 # ------------------------------------------------------------------ loading
 start
 out '@'
-check 'no memos' "$REPLY" 'No memos yet. Use @@ to create one.'
+check 'no memos' "$REPLY" "No memos yet. Use @@ to create one.
+To copy the sample memos, run:
+  mkdir -p \"\$MEMOFILES_DIR\" && cp $ROOT/memofiles/* \"\$MEMOFILES_DIR\"/"
 
 memo disk 'df -h' 'free -h'
 memo docker 'docker ps --format "table {{.Names}}\t{{.Status}}"' '' 'echo $HOME `date` !x %d \n'
@@ -220,6 +222,12 @@ start 'unset MEMOFILES_DIR
 out 'echo $MEMOFILES_DIR'; check 'default folder' "$REPLY" "$T/home/.local/share/zshmemo/memofiles"
 run ': first'; run '@+ a'
 check 'default folder is created' "$(<$T/home/.local/share/zshmemo/memofiles/a)" ': first'
+
+mkdir "$T/my plugin"; cp -r $ROOT/zshmemo.plugin.zsh $ROOT/_zshmemo $ROOT/memofiles "$T/my plugin"
+run "source '$T/my plugin/zshmemo.plugin.zsh'"
+run "MEMOFILES_DIR='$T/home/new memos'"
+out '@'; run "${${(f)REPLY}[3]}"
+out '@'; check 'suggested command copies the samples' "$REPLY" $'*** memo list (matches: 5) ***\ndisk\ndocker\ngit\nmemo\nnet'
 
 print -r -- "passed: $passed, failed: $failed"
 (( failed == 0 ))

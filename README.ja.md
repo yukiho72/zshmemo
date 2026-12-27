@@ -62,9 +62,9 @@ source ~/scripts/zshmemo/zshmemo.plugin.zsh
 
 Tab 補完には zsh の補完機能が必要です。Oh My Zsh では自動で有効になります。それ以外の場合は、`~/.zshrc` に `autoload -Uz compinit && compinit` があることを確認してください。
 
-### サンプルメモ(任意)
+### 最初のメモを入れる
 
-`memofiles/` に `git`, `docker`, `disk`, `net`, `memo` のサンプルが入っています。試す場合はメモの保存先にコピーします。`~/scripts/zshmemo` 以外に入れた場合は、パスを変えてください。
+インストール直後はメモが 1 つもないので、`@` を実行しても何も一覧に出ません。`@@ メモ名` で自分のメモを作るか、`memofiles/` に入っているサンプル(`git`, `docker`, `disk`, `net`, `memo`)をメモの保存先にコピーしてください。`~/scripts/zshmemo` 以外に入れた場合は、パスを変えてください。
 
 ```zsh
 mkdir -p "$MEMOFILES_DIR" && cp ~/scripts/zshmemo/memofiles/* "$MEMOFILES_DIR"/

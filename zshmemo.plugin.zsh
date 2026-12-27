@@ -14,6 +14,9 @@
 
 zmodload zsh/parameter
 
+# The folder this file is in.
+typeset -g _zshmemo_root="${${(%):-%x}:A:h}"
+
 function _zshmemo_say {
   emulate -L zsh
   if [[ -t 1 ]]; then
@@ -75,6 +78,11 @@ function _zshmemo_load {
   if (( $#files == 0 )); then
     if (( $# == 0 )); then
       _zshmemo_say 'No memos yet. Use @@ to create one.'
+      local -a samples=("$_zshmemo_root"/memofiles/*(N.))
+      if (( $#samples )); then
+        _zshmemo_say 'To copy the sample memos, run:'
+        _zshmemo_say "  mkdir -p \"\$MEMOFILES_DIR\" && cp ${(q-)_zshmemo_root}/memofiles/* \"\$MEMOFILES_DIR\"/"
+      fi
     else
       local query="$*"
       (( $#query > 40 )) && query="${query[1,40]}..."
@@ -216,7 +224,7 @@ function @+ { _zshmemo_append "$@" }
 _zshmemo_init_dir
 
 # If compinit runs later, it finds _zshmemo through fpath.
-(( ${fpath[(Ie)${${(%):-%x}:A:h}]} )) || fpath+=("${${(%):-%x}:A:h}")
+(( ${fpath[(Ie)$_zshmemo_root]} )) || fpath+=("$_zshmemo_root")
 if (( ${+functions[compdef]} )); then
   autoload -Uz _zshmemo
   compdef _zshmemo @ @@ @+ @v
